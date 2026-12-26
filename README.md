@@ -37,9 +37,9 @@ Put your own company name, address and bank details in [`config.php`](config.php
 
 ## Security review, December 2026
 
-I wrote the first version in 2024. Going back to it with a security eye, I found and fixed:
+The first version is from 2024. Looking at it again with a security eye brought up four things, all fixed:
 
-1. **Form input went into the PDF unescaped.** mPDF acts on the HTML it is given. Typing `<img src="http://127.0.0.1:9999/">` as a product name made the server request that address (server-side request forgery). I confirmed it with a small listener, fixed it by escaping every value in one place, and confirmed that the request no longer happens.
+1. **Form input went into the PDF unescaped.** mPDF acts on the HTML it is given. Typing `<img src="http://127.0.0.1:9999/">` as a product name made the server request that address (server-side request forgery). A small listener confirmed it. Every value is now escaped in one place, and the request no longer happens.
 2. **The client's details were written into the code**, bank details included. They now live in a separate file, with made-up values in this repo.
 3. **The total left out the tax.** The amount to pay is now the total including VAT.
 4. **The sums trusted the form.** Letters and negative numbers now count as zero, and the page no longer raises a PHP warning when nothing is taxed.
